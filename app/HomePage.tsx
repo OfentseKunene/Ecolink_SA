@@ -3,32 +3,131 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Link, useRouter } from 'expo-router';
-import React, { useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Alert, FlatList, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+type ProductRoute = '/AloeVera' | '/Moringa' | '/MixedHerbs';
+
+type Product = {
+  id: string;
+  name: string;
+  route: string;
+  image: any;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Aloe Vera Serum',
+    route: '/AloeVera',
+    image: require('@/assets/images/AloeVera_Serum.jpg'),
+  },
+  {
+    id: '2',
+    name: 'Moringa Powder',
+    route: '/Moringa',
+    image: require('@/assets/images/Moringa.jpg'),
+  },
+  {
+    id: '3',
+    name: 'Mixed Herbs',
+    route: '/MixedHerbs',
+    image: require('@/assets/images/Mixed_Herbs.jpg'),
+  },
+];
 
 export default function HomeScreen() {
-  const [searchText, setSearchText] = useState('');
   const router = useRouter();
+ type ProductRoute = '/AloeVera' | '/Moringa' | '/MixedHerbs';
+
+type Product = {
+  id: string;
+  name: string;
+  route: ProductRoute;
+  image: any;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Aloe Vera Serum',
+    route: '/AloeVera',
+    image: require('@/assets/images/AloeVera_Serum.jpg'),
+  },
+  {
+    id: '2',
+    name: 'Moringa Powder',
+    route: '/Moringa',
+    image: require('@/assets/images/Moringa.jpg'),
+  },
+  {
+    id: '3',
+    name: 'Mixed Herbs',
+    route: '/MixedHerbs',
+    image: require('@/assets/images/Mixed_Herbs.jpg'),
+  },
+];
+ 
+  const [searchText, setSearchText] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    const query = searchText.trim().toLowerCase();
+    if (!query) return [];
+    return PRODUCTS.filter(product =>
+      product.name.toLowerCase().includes(query)
+    );
+  }, [searchText]);
 
   const handleSearch = () => {
-  alert('You searched for:' + searchText);};
+    const result = PRODUCTS.find(item =>
+      item.name.toLowerCase().includes(searchText.trim().toLowerCase())
+    );
+
+    if (result) {
+      router.push(result.route);
+    } else {
+      Alert.alert('No matching product found.');
+    }
+  };
 
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Ec🍀Link SA</Text>
         <TextInput
-          style={styles.searchInput}
-          placeholder="Search..."
-          placeholderTextColor="#666"
+          style={styles.input}
+          placeholder="Search products..."
+          placeholderTextColor="#999"
           value={searchText}
           onChangeText={setSearchText}
+          onSubmitEditing={handleSearch}
         />
-    <View style={styles.categoryBlock}>
+
+        <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+          <Text style={styles.searchButtonText}>Search</Text>
+        </TouchableOpacity>
+
+        <FlatList
+          data={filteredProducts}
+          keyExtractor={item => item.id}
+          numColumns={2}
+          columnWrapperStyle={{ justifyContent: 'space-between' }}
+          contentContainerStyle={styles.listContainer}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              style={styles.card}
+              onPress={() => router.push(item.route)} 
+            >
+              <Image source={item.image} style={styles.image} />
+              <Text style={styles.caption}>{item.name}</Text>
+            </TouchableOpacity>
+          )}
+        />
+        {/* Categories */}
+        <View style={styles.categoryBlock}>
           <Text style={styles.categoryText}>BEST SELLING PRODUCTS</Text>
 
           <View style={styles.categoryItem}>
-            <Text style={styles.categoryTitle}>HEALTH CARE</Text>
+            <Text style={styles.categoryTitle}>Health Care</Text>
             <View style={styles.Productscontainer}>
 
         <View style={styles.item}>
@@ -81,7 +180,6 @@ export default function HomeScreen() {
         </View>
       </View>
       <View style={styles.categoryItem}>
-        <Text></Text>
         <Text style={styles.categoryTitle}>BABY CARE</Text>
         <View style={styles.Productscontainer}>
 
@@ -93,7 +191,7 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.item}>
-              <TouchableOpacity onPress={() => router.push('/nappies')}>
+              <TouchableOpacity onPress={() => router.push('/BabyCare')}>
               <Image source={require('@/assets/images/nappies.jpg')} style={styles.categoryImage} />
               </TouchableOpacity>
               <Text style={styles.caption}>Nappies</Text>
@@ -110,7 +208,7 @@ export default function HomeScreen() {
         </View>
         </ScrollView>
       
-
+      {/* Bottom navigation buttons */}
       <View style={styles.bottomButtons}>
         <TouchableOpacity style={styles.iconButton}>
           <Text style={styles.icon}><FontAwesome name="home" size={24} color="forestgreen" />
@@ -136,6 +234,11 @@ export default function HomeScreen() {
           <Text style={styles.label}>Account</Text>
         </TouchableOpacity>
       </View>
+      <TouchableOpacity onPress={() => router.push('/tips')} style={{ position: 'absolute', bottom: 70, right: 20 }}>
+      <Text style={{ color: 'green', textDecorationLine: 'underline' }}>
+        Educational tips 
+      </Text>
+    </TouchableOpacity>
     </View>
   );
 }
@@ -159,15 +262,34 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     textAlign: 'center',
   },
-  searchInput: {
-    width: '70%',
-    height: 35,
-    borderColor: '#2e7d32',
+  input: {
+    height: 44,
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 15,
-    marginBottom: 15,
-    color: '#000',
+    borderColor: '#ccc',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#fff',
+    marginBottom: 12,
+  },
+    card: {
+    flex: 1,
+    margin: 6,
+    padding: 10,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    alignItems: 'center',
+    elevation: 2,
+  },
+  image: { 
+    width: 100, 
+    height: 100, 
+    borderRadius: 8 
+  },
+  caption: { 
+    marginTop: 8, 
+    fontSize: 14, 
+    fontWeight: '500', 
+    textAlign: 'center' 
   },
   categoryBlock: {
     marginTop: 20,
@@ -228,12 +350,48 @@ const styles = StyleSheet.create({
   alignItems: 'center',
   marginHorizontal: 10,
 },
-
-caption: {
-  marginTop: 5,
-  fontSize: 14,
-  textAlign: 'center',
-  color: '#333',
+searchButton: {
+  backgroundColor: 'forestgreen',
+  paddingVertical: 10,
+  paddingHorizontal: 20,
+  borderRadius: 8,
+  marginBottom: 20,
 },
-
+searchButtonText: {
+  color: 'white',
+  fontWeight: '600',
+  textAlign: 'center',
+},
+ input2: {
+    height: 50,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    marginVertical: 12,
+    backgroundColor: '#fff',
+  },
+  resultItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+    backgroundColor: '#f9f9f9',
+  },
+  resultImage: {
+    width: 40,
+    height: 40,
+    borderRadius: 6,
+    marginRight: 12,
+  },
+  resultText: {
+    fontSize: 16,
+    color: '#333',
+  },
+  listContainer: {
+    paddingBottom: 20,
+  },
 });

@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "platforms":["ios","android","web"],
+    "deepLinks":true,
+    "jsEngine": "jsc",
+    
+    "extra":{
+      "supabaseUrl": "https://oszoxgducwpfbuzaigee.supabase.co",
+      "supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zem94Z2R1Y3dwZmJ1emFpZ2VlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUxNjc5MTIsImV4cCI6MjA3MDc0MzkxMn0.Y715KR6msLIDQoYhs4iFy_qUDotITD5-1Ga5mixLOmA"
+    },
+    "name": "EcolinkSA",
+    "slug": "EcolinkSA",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ecolinksa",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show your current position."
+      },
+      "bundleIdentifier": "com.ecolinksa.app"
+    },
+    "android": {
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.ecolinksa.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCkhgFcTk5hpsu00njWe3bAAQLcs6Zudrw"
+        }
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router", 
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

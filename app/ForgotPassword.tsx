@@ -1,30 +1,26 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { supabase } from "../supabase";
-
 
 export default function ResetPassword() {
   const router = useRouter();
 
   const [emailAddress, setEmailAddress] = useState('');
-  
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
 
-  const handleResetRequest = async () => {
-    if(!emailAddress){
-      Alert.alert("Missing email", "Please enter your email address");
+  const handleDetails = () => {
+    if (!emailAddress || !newPassword || !confirmNewPassword) {
+      Alert.alert('Fill in all the fields provided!');
       return;
     }
-
-    const {error} = await supabase.auth.resetPasswordForEmail(emailAddress,{
-      redirectTo:"ecolinksa://reset-password",
-    });
-
-    if (error){
-      Alert.alert("Error",error.message);
-    }else {
-      Alert.alert("Check your email","We've sent a password reset link");
+    if (newPassword !== confirmNewPassword) {
+      Alert.alert('Password does not match.');
+      return;
     }
+    Alert.alert('You have successfully created a new password');
+    // Navigate to sign-in screen after success
+    router.push('/CustomerSignIn');
   };
 
   return (
@@ -44,9 +40,22 @@ export default function ResetPassword() {
             keyboardType="email-address"
             autoCapitalize="none"
           />
-          
-          <TouchableOpacity onPress={handleResetRequest} style={styles.button}>
-            <Text style={styles.buttonText}>Send Reset Link</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter a new password"
+            value={newPassword}
+            onChangeText={setNewPassword}
+            secureTextEntry
+          />
+          <TextInput
+            style={styles.input}
+            placeholder="Confirm the new password"
+            value={confirmNewPassword}
+            onChangeText={setConfirmNewPassword}
+            secureTextEntry
+          />
+          <TouchableOpacity onPress={handleDetails} style={styles.button}>
+            <Text style={styles.buttonText}>GO TO SIGN IN</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

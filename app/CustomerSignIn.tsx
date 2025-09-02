@@ -1,7 +1,7 @@
 import { Link, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { supabase } from '../supabase';
+import { supabase } from '../supabaseClient';
 
 export default function SignIn() {
   const router = useRouter();
@@ -123,4 +123,4 @@ const styles = StyleSheet.create({
     marginTop:10,
     fontWeight:'500',
   },
- });
+});

@@ -9,9 +9,7 @@ import { ActivityIndicator, Alert, Dimensions, PermissionsAndroid, Platform, Scr
 import MapView, { Marker, Region } from 'react-native-maps';
 import handleAddressSearch from './AddressBar';
 import RadioButton from './RadioButton';
-
-
-
+import { sendOrderEmail } from './sendOrderEmail';
 
 export default function Checkout() {
 
@@ -118,6 +116,7 @@ const handleSubmit = async () => {
     }
 
     const user_id = session.user.id;
+    const email = session.user.email;
 
     const newOrder = {
       Date: DateNow,
@@ -265,16 +264,43 @@ useEffect(() => {
 
   }
 
-const handleOrderPlaced = () => {
-  if (PaymentDetails && Object.keys(PaymentDetails).length > 0)
- {
+async function handleOrderPlaced() {
+  if (PaymentDetails && Object.keys(PaymentDetails).length > 0) {
     router.push({ pathname: '/OrderPlaced' });
     return;
   }
 
   Alert.alert('Please add payment details to proceed.');
-};
 
+  const { data: { session } } = await supabase.auth.getSession();
+
+  const name = session?.user.user_metadata.full_name;
+  const email = session?.user.email;
+
+  if (!email || !name) {
+    console.error('Missing user name or email');
+    return;
+  }
+
+  const userDetails = {
+    name,
+    email,
+  };
+
+  const orderDetails = {
+    items: cartItems,
+    total: total,
+  };
+
+  const companyName = 'Ec🍀LinkSA';
+
+  await sendOrderEmail({
+    to: email,
+    companyName,
+    userDetails,
+    orderDetails,
+  });
+}
 
   return ( 
     

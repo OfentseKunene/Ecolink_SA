@@ -83,7 +83,7 @@ const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`
         value={Name}
         onChangeText={setName}
         multiline
-        numberOfLines={4}
+        numberOfLines={1}
         maxLength={40}
         style={styles.textInput}/>
         <Text>{text}</Text>
@@ -96,8 +96,8 @@ const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`
         value={CardNumber}
         onChangeText={setCardNumber}
         multiline
-        numberOfLines={4}
-        maxLength={40}
+        numberOfLines={1}
+        maxLength={16}
         style={styles.textInput}/>
       </View>
       <Text></Text>
@@ -110,7 +110,7 @@ const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`
         onChangeText={setCVV}
         multiline
         numberOfLines={4}
-        maxLength={40}
+        maxLength={3}
         style={styles.textInputCVV}/>
      
         <TextInput
@@ -120,7 +120,7 @@ const PaymentDetails = `${Name}, ${CardNumber}, ${CVV}, ${ExpiryDate}, ${cards}`
         onChangeText={setExpiryDate}
         multiline
         numberOfLines={4}
-        maxLength={40}
+        maxLength={5}
         style={styles.textInputCVV}/>
       </View>
        <View>
